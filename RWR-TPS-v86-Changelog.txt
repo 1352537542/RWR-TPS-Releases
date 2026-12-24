@@ -1,8 +1,219 @@
-﻿RWR-TPS v86 · Changelog
-=======================
+﻿RWR-TPS Changelog · v20–v86
+========================================
+67 releases, newest first. Each entry describes changes made in that version.
 
-Fixed a muzzle flash alignment issue when aiming up or down on foot in standard and zoomed third-person views.
+v86 · Muzzle flash alignment
+- Fixed a muzzle flash alignment issue when aiming up or down on foot in standard and zoomed third-person views.
+- With held weapon pitch enabled, the flash now follows the angle of the rendered barrel, including when the character's arm position limits how far the weapon can tilt.
+- This visual fix applies to the local player. Projectile origins and ballistics retain their existing settings.
 
-With held weapon pitch enabled, the flash now follows the angle of the rendered barrel, including when the character's arm position limits how far the weapon can tilt.
+v85 · Camera offsets and key priority
+- Expanded all three offset axes to −200 through 200 for both infantry shoulders, their zoomed views and both vehicle cameras. Standardized labels across all three languages and fixed the height restriction on negative offsets.
+- Active mod bindings take priority by default. Unmatched keys go to the game. A new option under Bindings lets the same key trigger both actions.
+- Press Delete during key capture to clear optional bindings including shoulder swap, zoom, iron sight switching, overhead rotation and angle reset.
 
-This visual fix applies to the local player. Projectile origins and ballistics retain their existing settings.
+v84 · Round minimap fix for OpenGL
+- Fixed a crash that could occur when enabling the round minimap on map21 and similar maps. OpenGL now draws the terrain texture directly.
+
+v83 · Full map visibility near water
+- In TPS, the main camera skips water and foam while the full map is open so that the map and its icons remain visible. Normal rendering resumes when the map closes.
+
+v82 · Aim activation modes
+- Added Hold and Toggle under Camera → Aim offsets. Hold remains the default, with right mouse as the rebindable aim key. Infantry and vehicles share the setting. Infantry can still switch between zoomed shoulder view and iron sights while aiming.
+
+v81 · Arm alignment at steep aim angles
+- Kept the shoulders fixed and solved elbow positions from the two grips while preserving animated arm lengths. The weapon and both hands share a visual pitch limit when either grip is out of reach, addressing arm separation at steep angles.
+
+v80 · Held weapon pitch
+- Added local infantry TPS arm and weapon pitch, enabled by default. Prone uses tighter limits, and reloading uses the stock pose.
+
+v79 · Throw preview crash fix
+- Moved the power and angle readout onto the built-in trajectory texture to eliminate the Ogre font-loading path that caused the preview crash. Hold to preview, scroll to adjust, and release to throw still work as before.
+
+v78 · Shot feedback and free look
+- Reworked sight overlay recoil as bottom-anchored zoom with adjustable strength, rise, recovery, stacking, and cap. Added separate infantry and vehicle shot shake and spread-based view recoil with three direction modes and five independent 0–400% view multipliers.
+- Added TPS free look, bound to X by default. It activates on press. Tap to toggle or hold and release to return, with a configurable 500 ms threshold by default. The weapon retains its aim while the camera orbits.
+
+v77 · In-mission state detection
+- Fixed a v76 regression that could leave the launcher reporting the menu or loading screen after mission entry, preventing TPS activation and related hotkeys.
+
+v76 · Save and map transition crash fix
+- Expanded mission lifecycle cleanup to invalidate references when the world unloads or is rebuilt. Input and rendering paths that depend on those objects are suspended during the transition, addressing stale references identified in the crash report.
+
+v75 · Settings tab performance
+- Prepared hidden page controls in batches and reused them on selection, reducing the control creation, layout, and repaint work on first visits to settings tabs.
+
+v74 · Settings window redesign
+- Refined the settings theme, navigation, and page layout. Related options were grouped, with matching updates for Advanced Sight Settings and the standalone Weapon Library tool.
+
+v73 · Rebindable aim key
+- Made the aim key rebindable, with right mouse still the default. Infantry zoom, vehicle zoom, and the aim state that enables iron sights share the binding.
+
+v72 · Map transition state cleanup
+- Added scene-transition cleanup and guards for paths that could still access the old world during loading. See v76 for the follow-up based on a crash dump.
+
+v71 · Unclipped navigation labels
+- Fixed clipped camera subtab and navigation labels, adjusted the layout, and checked the Simplified Chinese, Traditional Chinese, and English versions.
+
+v70 · Launcher redesign and automatic connection
+- Updated the launcher layout and removed its Launch Game button. Players start the game separately and RWR-TPS connects to the detected process. Overview shows connection status, PID, current view, and copyable diagnostics.
+
+v69 · Stock shake and vehicle aim
+- Enabled stock camera shake in TPS by default, with a camera setting to disable it. Added a separate vehicle aim camera with adjustable position and vertical FOV.
+
+v68 · Combat presets
+- Added presets for all 16 Combat settings. Select to apply. Custom presets can be created, updated, renamed, reapplied, or deleted and are stored in the INI. A built-in Stock preset restores stock combat settings.
+
+v67 · Native animation for distant infantry
+- Restored native model visibility and full animation for simulated infantry inside the TPS camera frustum in loaded single-player regions. Stock detail levels and scene occlusion still apply.
+
+v66 · Distant infantry visibility flags
+- Re-enabled affected infantry meshes that were attached to the scene but hidden by their stock visibility flag. This applied to the main camera render pass and retained stock detail levels. v67 followed up on animation updates.
+
+v65 · Distant model detail and diagnostics
+- Tried retaining at least medium detail for distant characters within the custom render range. Added diagnostics for firing units covering map blocks, model detail, and scene attachment.
+
+v64 · Radius percentages and AI precision
+- Changed the three radii to 100%–1000%, with automatic conversion of legacy 1×–3× values. Kept scenes loaded for simulated blocks when extending the radius and used the custom main-camera far clip in single-player TPS.
+- Added 0%–200% AI aim precision. Player and all AI applies standard bullet spread, speed, and drop to the player and friendly and hostile AI. Multiplayer uses server rules.
+
+v63 · Battlefield tuning
+- Renamed Shooting to Combat and added simulation, scene loading, and AI search radii. Added controls for engagement range, muzzle flash detection, incoming-fire detection range, and response delay. The new controls use stock defaults and apply in single-player missions.
+
+v62 · Reload interruption and startup time
+- Fixed delayed weapon switches by handling pending requests in the native reload state when the single-player option is enabled. Reduced initialization delay before opening the settings window.
+
+v61 · Multiplayer menu and reload interruption option
+- Opening the Esc menu in multiplayer temporarily switches to overhead and restores the previous view when closed. Added the single-player Switch Weapons to Interrupt Reload option, off by default, and refined the Mission Testing layout.
+
+v60 · Launch and permissions diagnostics
+- Improved messages for access denied, canceled operations, and mod readiness. Launcher logs identify the failed step and Windows error code. A configuration write failure preserves the launch path.
+
+v59 · Armory testing tools
+- Added single-player controls to unlock loaded armory items and deploy a mobile armory at the pointed ground location. Deployment defaults to F4 and requires the supporting armory vehicle resource on the map. Renamed the Weapon Library auto-detect button to describe its directory search and list refresh.
+
+v58 · Texture size presets
+- Added 38 maximum texture dimension presets from 16 to 32768 pixels, defaulting to 512. Eligible mission textures above the selected limit are resized proportionally.
+
+v57 · Memory savings for large mods
+- Added an optional graphics setting to reduce memory use in large mods. It initially capped eligible mission textures at 512 pixels on the longest side. The 32-bit game's address-space limit remains 4 GiB.
+
+v56 · Shared muzzle effect position
+- Removed muzzle flash and smoke sizing and its particle scaling code. The two hide options remain. Added a shared default X/Y position with optional per-weapon overrides for textured sights.
+
+v55 · Per-weapon effect offsets and reticle defaults
+- Added separate muzzle flash and smoke offsets for textured sights and attempted per-particle sizing and flash orientation correction. Both reticles default to off for new profiles. In-game testing found sizing still ineffective, and v56 removed it.
+
+v54 · Initial muzzle size controls
+- Added experimental independent 0–100% muzzle flash and smoke size controls. In-game testing reported missing flash and unchanged smoke size.
+
+v53 · Single-player mission RP and XP
+- Added Mission Testing to read single-player RP and XP live, set either value independently, and confirm it through game readback. Mission changes invalidate stale requests.
+
+v52 · Reduced in-game overlay memory
+- Kept the PNG cache in the launcher and removed the game's two resident 16 MiB pixel regions. The game maps pixels temporarily for uploads and requests textures at their actual dimensions.
+
+v51 · Weapon thumbnails and metadata protection
+- Extracted local HUD thumbnails by weapon library, loaded thumbnails for visible rows on demand, and made weapon IDs and names read-only.
+
+v50 · Advanced Settings responsiveness
+- Reduced redraws and control state changes while switching libraries. Advanced Settings opens the base-game Vanilla library by default.
+
+v49 · Drag-and-drop sight overlays
+- Dropping one PNG from File Explorer now imports it for the selected weapon. The tutorial covers selecting, dropping, and saving.
+
+v48 · Shared overlays and temporary overhead squad orders
+- Multiple weapons can share a PNG within the same library. Added optional right-click squad orders in temporary overhead view, with aiming restored on release.
+
+v47 · Overlay cleanup and cache limits
+- Added confirmed overlay cleanup and deletion of PNGs when their last binding is cleared. The import folder picker accepts a typed path.
+- Improved large-library switching and raised the cache limit to 2048 MiB on 64-bit Windows.
+
+v46 · Weapon name search
+- Added weapon-name filtering without dropping other profiles when saving. Renamed the historical changelog to reflect its version range.
+
+v45 · Action notices and advanced tutorial
+- Added in-game notices for auto-reload toggles, improved loading and saving large weapon tables, and added the in-window tutorial.
+
+v44 · Throw preview and target hint fixes
+- Improved the preview and impact marker with custom throw bindings. TPS target hints use the center aim direction and can appear with hidden reticles and above sight PNGs.
+
+v43 · Aim handoff across temporary views
+- Preserved the world aim point when switching between overhead and TPS. Added a rebindable auto-reload toggle, defaulting to backslash, and initial support for native throw bindings and TPS target hints.
+
+v42 · Standalone weapon library scanner
+- Added a scanner for base-game, DLC, and Workshop handheld weapons. It keeps stable Workshop IDs, preserves settings, backs up old INIs, and archives removed entries.
+- Focused multiplayer support on the game's built-in hosting and joining.
+
+v41 · AI range and ballistics coverage
+- Expanded single-player AI engagement distance to 10–1000%, defaulting to 100%. Ballistics apply to the player alone or the player and all AI. Removed obsolete voxel controls while retaining automatic rendering fallback.
+
+v40 · AI engagement distance and temporary TPS
+- Added single-player AI detection, engagement, and ballistics settings. Hold Caps Lock in overhead view for temporary TPS. Backspace resets overhead orientation.
+
+v39 · Solid close-range voxels
+- Rendered nearby or magnified characters and weapons as solid voxels where possible, retaining point-size compensation for unsupported buffers and materials.
+
+v38 · Per-weapon sensitivity and reload handling
+- Added per-weapon iron-sight sensitivity and an adjustable RAM cache. Reloading temporarily returns to shoulder aim, and iron sights resume if aim is held. Renamed the overlay picker.
+
+v37 · Scope FOV, preloading, and overlay recoil
+- Lowered per-weapon FOV to 1°, added background PNG decoding and preloading, and introduced configurable overlay recoil driven by actual shots.
+
+v36 · Weapon-specific sight overlays
+- Added weapon-specific transparent PNG sights with independent FOV and reticles. Organized INIs and PNGs by library and added fades, visual editing, and resource-folder import.
+
+v35 · IMExt mouse compatibility
+- Fixed TPS mouse look with IMExt installed. TPS now reads motion after the game receives mouse data and handles shoulder swaps through the game button callbacks. Chat takes over input while open and gives it back when closed.
+
+v34 · Respawn RP and bilingual docs
+- Resolve the saved loadout and RP before binding the respawned character. Keep the incoming balance when charging is off, charge once when enabled, and fall back to the original game when no valid snapshot is available.
+- Split the installation guide and feature reference into two bilingual documents.
+
+v33 · Circular minimap and stable base markers
+- Added a circular minimap. Fixed jumping base markers by using a stable base center. Made marker layering deterministic and added a short fade for interrupted reports.
+- Added the missing single-player intel path. Reported sectors use rings and reported hostile vehicles use outlined squares.
+
+v32 · Minimap refresh and enemy modes
+- Restored the minimap as the full map begins closing. Added a 1–1000 Hz refresh setting, defaulting to 60 Hz and capped by the game frame rate.
+- Added Off, Reported, and All Loaded Enemies modes. Markers now clip at the boundary.
+
+v31 · Minimap
+- Added a square, fixed-orientation minimap with a centered heading arrow. Supports independent TPS and overhead visibility, configurable size, zoom, offsets, opacity and icon size, plus layer toggles.
+
+v30 · Iron-sight stability, ballistics, and transitions
+- Fixed idle iron-sight jitter. The muzzle is calibrated on entering iron sights or changing weapons, then follows the player’s position, direction, and stance.
+- Verified iron-sight spread, muzzle velocity, and gravity. Single-player views share ballistics settings. F8 and temporary overhead share the two-way transition settings.
+
+v29 · Shared iron-sight alignment and temporary overhead
+- Unified muzzle alignment in single-player and multiplayer. Added a separate transition duration for normal TPS, zoom aim, and iron sights.
+- Hold Caps Lock by default in TPS for temporary overhead and the original cursor. Release to return.
+
+v28 · Muzzle tracking and view transitions
+- Made the iron-sight camera follow the weapon and stance continuously to reduce movement at firing. Added separate sensitivity and independent muzzle flash and smoke toggles.
+- Added an optional, timed transition between overhead and TPS.
+
+v27 · Local iron-sight model hiding in multiplayer
+- Restored local-only iron-sight model hiding in multiplayer. Other players still see the character. Muzzle effects and projectile trails can remain visible.
+
+v26 · Iron-sight model obstruction
+- Reduced iron-sight obstruction by hiding the local soldier and weapon in single-player while keeping muzzle flash and projectile trails. This release kept the models visible in multiplayer.
+
+v25 · Projectile origin and screen center
+- Aligned iron sights with the actual launch point, placing the camera slightly behind the muzzle to improve projection while standing, crouching, or prone.
+
+v24 · Initial iron sights
+- Added a muzzle-mounted iron-sight camera, separate FOV, and a settings tab. While aiming, tap Alt to switch or hold it temporarily. Includes a configurable threshold, starting view, and memory.
+
+v23 · IMExt chat compatibility
+- Yielded TPS camera and shortcut input to chat so Q or E in pinyin no longer swaps shoulders. Controls return when chat closes.
+
+v22 · Per-camera FOV and permissive launch
+- Added separate vertical FOV to each normal and aim shoulder camera and to the vehicle camera, with migration of previous settings. Removed runtime checks for game file hashes, versions, and patch byte signatures.
+
+v21 · Game directory discovery
+- Added automatic Steam library discovery and manual rwr_game.exe selection. The launcher saves the path to the INI.
+
+v20 · Fullscreen kill marker and respawn charges
+- Fixed disappearing custom PNG kill markers after Alt+Tab in fullscreen by restoring marker resources.
+- Fixed the original auto-supply charging RP before restoring a valid snapshot. The full package included an installation guide and Windows dedicated server configuration tools.
