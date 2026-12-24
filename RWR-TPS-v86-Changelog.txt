@@ -1,0 +1,8 @@
+﻿RWR-TPS v86 · Changelog
+=======================
+
+Fixed a muzzle flash alignment issue when aiming up or down on foot in standard and zoomed third-person views.
+
+With held weapon pitch enabled, the flash now follows the angle of the rendered barrel, including when the character's arm position limits how far the weapon can tilt.
+
+This visual fix applies to the local player. Projectile origins and ballistics retain their existing settings.
