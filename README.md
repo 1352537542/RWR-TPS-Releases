@@ -17,8 +17,12 @@
 
 | 下载链接 · Download | 密码 · Password |
 | --- | --- |
-| [蓝奏云分流 1 · Lanzou mirror 1](https://wwbqg.lanzoue.com/b00oeiykeb) | `20xz` |
-| [蓝奏云分流 2 · Lanzou mirror 2](https://wwbqg.lanzoue.com/b00oeiykob) | `cykb` |
+| [蓝奏云最新版 · Latest version](https://wwbqg.lanzoue.com/b00oeiykeb) | `20xz` |
+| [蓝奏云历史版本 · Previous versions](https://wwbqg.lanzoue.com/b00oeiykob) | `cykb` |
+
+工坊页面仅提供介绍与下载指引。订阅不会安装或更新模组，请从 GitHub 或蓝奏云下载完整 ZIP。
+
+The Workshop page provides information and download links only. Subscribing does not install or update the mod. Download the full ZIP from GitHub or Lanzou.
 
 ## 模组介绍
 
