@@ -13,6 +13,13 @@
 
 </div>
 
+## 网盘分流 · Alternative downloads
+
+| 下载链接 · Download | 密码 · Password |
+| --- | --- |
+| [蓝奏云分流 1 · Lanzou mirror 1](https://wwbqg.lanzoue.com/b00oeiykeb) | `20xz` |
+| [蓝奏云分流 2 · Lanzou mirror 2](https://wwbqg.lanzoue.com/b00oeiykob) | `cykb` |
+
 ## 模组介绍
 
 RWR-TPS 让你在同一场战斗中切换俯视与越肩视角。用俯视安排支援，切回第三人称沿掩体推进。按 **X** 可绕角色观察，枪口保持原来的瞄准方向。
